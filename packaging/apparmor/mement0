@@ -1,0 +1,15 @@
+# AppArmor profile for Ubuntu 23.10+ / 24.04+ when
+# kernel.apparmor_restrict_unprivileged_userns = 1 is enabled.
+#
+# Install:
+#   sudo install -Dm644 packaging/apparmor/mement0 /etc/apparmor.d/mement0
+#   sudo apparmor_parser -r /etc/apparmor.d/mement0
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile mement0 {/usr/local/bin/mement0,/usr/bin/mement0} flags=(unconfined) {
+  userns,
+
+  include if exists <local/mement0>
+}

@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/mement0-core",
+    "crates/mement0-store",
+    "crates/mement0-sandbox",
+    "crates/mement0-trace",
+    "crates/mement0-pty",
+    "crates/mement0-daemon",
+    "crates/mement0-tui",
+    "crates/mement0-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+authors = ["Mement0 Contributors"]
+repository = "https://github.com/DevMohanbagri/mement0"
+homepage = "https://github.com/DevMohanbagri/mement0"
+readme = "README.md"
+keywords = ["linux", "terminal", "sandbox", "undo", "cli"]
+categories = ["command-line-utilities", "development-tools", "os::linux-apis"]
+description = "Time-Travel & Safety Layer for the Linux Terminal (whatif, undo/redo, searchable recall)"
+
+[workspace.dependencies]
+anyhow = "1"
+base64 = "0.22"
+blake3 = "1"
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = "0.28"
+dirs = "5"
+globset = "0.4"
+libc = "0.2"
+postcard = { version = "1", features = ["alloc"] }
+ratatui = "0.29"
+rusqlite = { version = "0.32", features = ["bundled"] }
+rustix = { version = "0.38", features = ["fs", "process", "termios", "pty", "mount", "event", "net", "thread", "param", "system"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+similar = { version = "2", features = ["inline"] }
+tempfile = "3"
+thiserror = "2"
+toml = "0.8"
+uuid = { version = "1", features = ["v7", "v4"] }
+vte = "0.15"
+zstd = "0.13"
+
+mement0-core = { path = "crates/mement0-core" }
+mement0-store = { path = "crates/mement0-store" }
+mement0-sandbox = { path = "crates/mement0-sandbox" }
+mement0-trace = { path = "crates/mement0-trace" }
+mement0-pty = { path = "crates/mement0-pty" }
+mement0-daemon = { path = "crates/mement0-daemon" }
+mement0-tui = { path = "crates/mement0-tui" }

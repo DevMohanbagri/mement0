@@ -1,0 +1,16 @@
+[package]
+name = "mement0-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+mement0-core.workspace = true
+mement0-store.workspace = true
+libc.workspace = true
+postcard.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

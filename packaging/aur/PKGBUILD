@@ -1,0 +1,35 @@
+# Maintainer: Mement0 Contributors
+pkgname=mement0
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Time-Travel & Safety Layer for the Linux Terminal (whatif, undo/redo, recall)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/DevMohanbagri/mement0"
+license=('AGPL-3.0-only')
+depends=('gcc-libs')
+makedepends=('cargo')
+optdepends=(
+  'fuse-overlayfs: fallback sandbox backend for kernels < 5.11 or NFS/FUSE lowerdirs'
+  'wl-clipboard: Wayland clipboard copy in recall TUI'
+  'xclip: X11 clipboard copy in recall TUI'
+)
+
+build() {
+  cd "$startdir/../.."
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --frozen --release -p mement0
+}
+
+package() {
+  cd "$startdir/../.."
+  install -Dm755 target/release/mement0 "$pkgdir/usr/bin/mement0"
+  # Multicall convenience symlinks
+  for link in whatif undo redo recall; do
+    ln -s /usr/bin/mement0 "$pkgdir/usr/bin/$link"
+  done
+  install -Dm644 shell/mement0.zsh "$pkgdir/usr/share/mement0/mement0.zsh"
+  install -Dm644 shell/mement0.bash "$pkgdir/usr/share/mement0/mement0.bash"
+  install -Dm644 shell/mement0.fish "$pkgdir/usr/share/mement0/mement0.fish"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

@@ -1,0 +1,26 @@
+[package]
+name = "mement0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "mement0"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+mement0-core.workspace = true
+mement0-daemon.workspace = true
+mement0-pty.workspace = true
+mement0-sandbox.workspace = true
+mement0-store.workspace = true
+mement0-trace.workspace = true
+mement0-tui.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+tempfile.workspace = true
