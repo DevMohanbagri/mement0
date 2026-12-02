@@ -1,5 +1,5 @@
 {
-  description = "Mement0 — Time-Travel & Safety Layer for the Linux Terminal";
+  description = "Mement0 — Déjà Vu Undo & Safety Layer for the Linux Terminal";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

@@ -48,7 +48,7 @@ impl Drop for ScratchGuard {
 #[command(
     name = "mement0",
     version,
-    about = "Time-Travel & Safety Layer for the Linux Terminal (whatif, undo/redo, recall)"
+    about = "Déjà Vu Undo & Safety Layer for the Linux Terminal (whatif, undo/redo, recall)"
 )]
 struct Cli {
     #[command(subcommand)]

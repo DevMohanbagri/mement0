@@ -1,4 +1,4 @@
-# Walkthrough: Mement0 — Terminal Time-Travel & Safety Layer
+# Walkthrough: Mement0 — Déjà Vu Undo & Safety Layer for the Linux Terminal
 
 The complete 8-crate Rust workspace has been implemented, audited across 5 parallel slices, security-hardened (all P0 + P1 + key P2 findings resolved), and verified end-to-end on Linux `7.2.15` (`btrfs`). See [architecture_plan.md](./architecture_plan.md) for the complete architecture, schema, and security invariants.
 

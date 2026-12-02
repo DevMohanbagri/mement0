@@ -21,7 +21,7 @@ homepage = "https://github.com/DevMohanbagri/mement0"
 readme = "README.md"
 keywords = ["linux", "terminal", "sandbox", "undo", "cli"]
 categories = ["command-line-utilities", "development-tools", "os::linux-apis"]
-description = "Time-Travel & Safety Layer for the Linux Terminal (whatif, undo/redo, searchable recall)"
+description = "Déjà Vu Undo & Safety Layer for the Linux Terminal (whatif, undo/redo, searchable recall)"
 
 [workspace.dependencies]
 anyhow = "1"

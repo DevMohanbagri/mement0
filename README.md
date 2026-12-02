@@ -1,9 +1,12 @@
-# Mement0 — Time-Travel & Safety Layer for the Linux Terminal
+# Mement0 — Déjà Vu Undo & Safety Layer for the Linux Terminal
 
 [![CI](https://github.com/DevMohanbagri/mement0/actions/workflows/ci.yml/badge.svg)](https://github.com/DevMohanbagri/mement0/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 
 **100% local, offline, deterministic, zero-AI** Linux terminal safety net unifying three capabilities on one shared storage and kernel engine:
+
+> **What is "Déjà Vu Undo"?**  
+> *Déjà vu* is the feeling that you have already lived through a moment before. In Mement0, **Déjà Vu Undo** means your terminal actually remembers what came before: you can preview a command's exact outcome before it touches real files (`whatif`), revert disk changes straight back to the familiar state you remember (`undo` / `redo`), and pull up any past command's output verbatim (`recall`)—all backed by verifiable local snapshots instead of guesswork.
 
 1. **`whatif <cmd>` — Instant Dry-Run Sandbox:** Runs commands inside unprivileged Linux namespaces (`user` + `mount` + `net`) with kernel `overlayfs` (`userxattr`, automatic `fuse-overlayfs` fallback) and Landlock write confinement. Shows a clean summary + colored unified diff of created, modified, and deleted files, then prompts `[y/N/d]` to atomically apply (recording an undoable transaction!) or discard.
 2. **`undo` / `redo` — Transactional Ctrl+Z Outside Git:** Tracks filesystem mutations using a zero-read-overhead BPF `seccomp_unotify` CoW tracer, lazily snapshotting pre-images into a BLAKE3 Content-Addressed Store (with instant `FICLONE` reflinks on `btrfs`/`xfs`, Zstd fallback on `ext4`). Verifies `blake3` drift before every rollback so external edits are never silently clobbered.
@@ -11,7 +14,7 @@
 
 ### Why `Mement0` (with a zero)?
 
-I originally wanted to call this project **Memento** (with an `o`), inspired by Christopher Nolan's film *Memento*—a story told backward in time where every past step can only be trusted through concrete, verifiable artifacts. That mirrors what this tool does for your terminal: stepping backward through filesystem mutations (`undo`), verifying every file bit-for-bit with cryptographic hashes before touching disk, and keeping a searchable record of what actually ran (`recall`).
+I originally wanted to call this project **Memento** (with an `o`), inspired by Christopher Nolan's film *Memento*—a story built around memory where every past event can only be trusted through concrete, verifiable artifacts. That mirrors what this tool does for your terminal: remembering prior filesystem states so you can cleanly revert mistakes (`undo`), verifying every file bit-for-bit with cryptographic hashes before touching disk, and keeping a searchable memory of what actually ran (`recall`).
 
 Unfortunately, `memento` was already taken on crates.io, the Arch AUR, and several existing CLIs, leaving no clean way to claim it without package and `PATH` collisions—so **`Mement0`** (with a `0`) was the trade-off to keep the spirit of the name intact while staying conflict-free.
 
