@@ -2,7 +2,7 @@
 pkgname=mement0
 pkgver=0.1.0
 pkgrel=1
-pkgdesc="Déjà Vu Undo & Safety Layer for the Linux Terminal (whatif, undo/redo, recall)"
+pkgdesc="Minority Report, Undo, Redo, Déjà Vu? — Linux terminal safety layer (whatif, undo/redo, recall)"
 arch=('x86_64' 'aarch64')
 url="https://github.com/DevMohanbagri/mement0"
 license=('AGPL-3.0-only')

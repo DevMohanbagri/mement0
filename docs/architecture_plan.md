@@ -8,7 +8,7 @@
 
 ## 1. Product Vision & Locked-In Design Decisions
 
-**Mement0** is a **100% local, offline, deterministic, zero-AI** Linux-first **Déjà Vu Undo & Safety Layer for the Terminal** unifying three primitives on one shared Rust workspace and storage engine:
+**Mement0** (*Minority Report, Undo, Redo, Déjà Vu?*) is a **100% local, offline, deterministic, zero-AI** Linux-first safety layer for the terminal unifying three primitives on one shared Rust workspace and storage engine:
 
 1. **`whatif <cmd>` (Instant Dry-Run Sandbox):** Runs commands inside unprivileged Linux namespaces (`user`, `mount`, `ipc`, optional `net`) with kernel `overlayfs (userxattr)` (fail-closed `fuse-overlayfs` fallback) + Linux Landlock write confinement. Displays a sanitized change summary and colored unified diff, then prompts `[y/N/d]` to atomically apply (automatically recording an `undo`-able transaction!) or discard.
 2. **`undo` / `redo` (Real Ctrl+Z Outside Git):** Tracks filesystem mutations via a zero-read-overhead cBPF `seccomp_unotify` CoW supervisor, lazily snapshotting pre-images into a BLAKE3 Content-Addressed Store (instant zero-copy `FICLONE` reflinks on `btrfs`/`xfs`, Zstd level 3 fallback on `ext4`). Enforces BLAKE3 + metadata drift checks and symlink-safe restoration before mutating disk.

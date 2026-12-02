@@ -1,5 +1,5 @@
 {
-  description = "Mement0 — Déjà Vu Undo & Safety Layer for the Linux Terminal";
+  description = "Mement0 — Minority Report, Undo, Redo, Déjà Vu?";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
