@@ -1,6 +1,7 @@
 # Mement0 — Minority Report, Undo, Redo, Déjà Vu?
 
 [![CI](https://github.com/DevMohanbagri/mement0/actions/workflows/ci.yml/badge.svg)](https://github.com/DevMohanbagri/mement0/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/mement0.svg)](https://crates.io/crates/mement0)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](./LICENSE)
 
 **A safety net and memory layer for the Linux terminal — 100% local, offline, and zero-AI.**
@@ -212,7 +213,7 @@ mement0 doctor
 If you have the [Rust toolchain](https://rustup.rs/) installed:
 
 ```bash
-# From crates.io (once published)
+# From crates.io
 cargo install mement0
 
 # Or build directly from source
