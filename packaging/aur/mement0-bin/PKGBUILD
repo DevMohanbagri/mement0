@@ -15,9 +15,8 @@ optdepends=(
 )
 source_x86_64=("$url/releases/download/v$pkgver/mement0-v$pkgver-x86_64-unknown-linux-musl.tar.gz")
 source_aarch64=("$url/releases/download/v$pkgver/mement0-v$pkgver-aarch64-unknown-linux-musl.tar.gz")
-# Update from GitHub Release SHA256SUMS.txt (or run `updpkgsums`) before pushing to AUR
-sha256sums_x86_64=('SKIP')
-sha256sums_aarch64=('SKIP')
+sha256sums_x86_64=('9e664fd71ea7c4865e6445bdb752fded44fa427e74eed2822753554e1df71ae0')
+sha256sums_aarch64=('2298a7a4b10ac126216a6fb555dbba040477482c685b9c2321fa9b49f4f7a9f0')
 
 package() {
   cd "mement0-v$pkgver-${CARCH}-unknown-linux-musl"

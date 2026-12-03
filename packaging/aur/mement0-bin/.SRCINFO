@@ -1,0 +1,19 @@
+pkgbase = mement0-bin
+	pkgdesc = Minority Report, Undo, Redo, Déjà Vu? — Linux terminal safety layer (prebuilt static binary)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/DevMohanbagri/mement0
+	arch = x86_64
+	arch = aarch64
+	license = AGPL-3.0-only
+	optdepends = fuse-overlayfs: fallback sandbox backend for kernels < 5.11 or NFS/FUSE lowerdirs
+	optdepends = wl-clipboard: Wayland clipboard copy in recall TUI
+	optdepends = xclip: X11 clipboard copy in recall TUI
+	provides = mement0
+	conflicts = mement0
+	source_x86_64 = https://github.com/DevMohanbagri/mement0/releases/download/v0.1.0/mement0-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+	sha256sums_x86_64 = 9e664fd71ea7c4865e6445bdb752fded44fa427e74eed2822753554e1df71ae0
+	source_aarch64 = https://github.com/DevMohanbagri/mement0/releases/download/v0.1.0/mement0-v0.1.0-aarch64-unknown-linux-musl.tar.gz
+	sha256sums_aarch64 = 2298a7a4b10ac126216a6fb555dbba040477482c685b9c2321fa9b49f4f7a9f0
+
+pkgname = mement0-bin
