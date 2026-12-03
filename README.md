@@ -7,8 +7,6 @@
 
 ![Mement0 terminal demo showing whatif, undo/redo, and recall TUI](docs/demo.gif)
 
-*[Watch full 1440p 60fps MP4](docs/demo.mp4) · Reproducible via `demo/render_demo.py` or `vhs demo/mement0.tape`*
-
 Ever wish your terminal had a **preview button** before running a risky command, a real **Ctrl+Z** when you accidentally delete or overwrite files outside Git, and a **searchable memory** of every error message and output you've ever seen? That is what **Mement0** gives you in one fast, single-binary tool:
 
 | Command | Think of it as... | What it does in plain English |
