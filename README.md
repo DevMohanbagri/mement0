@@ -158,11 +158,41 @@ By default, Mement0 manages its own storage automatically (**512 MiB** for termi
 
 ---
 
+## Who Can Use Mement0? (Compatibility & Requirements)
+
+Mement0 is built for **everyday Linux terminal users**—from beginners nervous about `rm`/`mv`/`sed`, to developers modifying files outside Git, to sysadmins working over SSH—with **no root (`sudo`) required** for daily use.
+
+Because Mement0 uses native Linux kernel features directly (instead of slow virtual machines or containers), it requires a **modern Linux kernel**:
+
+| Requirement | Supported / Details |
+| :--- | :--- |
+| **Operating System** | **Linux only** (desktops, laptops, servers, and **WSL2** on Windows with a modern Linux kernel). **Not supported on macOS or native Windows.** |
+| **CPU Architecture** | **`x86_64`** (64-bit Intel/AMD) and **`aarch64`** (64-bit ARM). |
+| **Linux Kernel** | **5.5+ minimum** · **5.11+ recommended** · **6.6+ optimal** *(see breakdown below)*. |
+| **Shells** | Full integration for **Zsh**, **Bash**, and **Fish** (standalone CLI works in any shell). |
+| **Terminal Emulators** | **Any Linux terminal**—Ghostty, Kitty, Alacritty, WezTerm, GNOME Terminal, Konsole, `tmux`, and SSH sessions. |
+| **Filesystems** | Works on any standard Linux filesystem. **`btrfs` / `xfs`** get instant zero-copy snapshots (`FICLONE`); **`ext4`** and others automatically use fast Zstd compression. |
+
+### Linux Kernel Version Breakdown
+
+- **Linux 5.5+ *(minimum)*:** Required for `seccomp_unotify`, which powers `undo` / `redo` file tracking. Kernels older than 5.5 are not supported.
+- **Linux 5.11+ *(recommended)*:** Enables native unprivileged `overlayfs (userxattr)` so `whatif` runs out of the box without root.
+- **Linux 5.13+ *(recommended for full sandbox confinement)*:** Adds **Landlock LSM** to prevent `whatif` commands from writing outside your sandboxed folder (stronger truncation/ioctl rules kick in on 6.2+ / 6.10+). Also required if using the `fuse-overlayfs` fallback.
+- **Linux 6.6+ *(optimal)*:** Adds `user.*` xattrs on `tmpfs`, allowing `whatif` to use fast in-memory RAM scratch space under `/run/user/$UID` (older kernels automatically fall back to disk cache).
+
+**Known distro caveats:**
+- **Ubuntu 23.10+ / 24.04+:** Restricts unprivileged user namespaces by default via AppArmor—install the bundled AppArmor profile in [Quick Start](#ubuntu-2310--2404-note) to enable native `whatif`.
+- **Hardened / older Debian kernels:** Ensure unprivileged user namespaces are enabled (`kernel.unprivileged_userns_clone=1`).
+- **NFS / FUSE folders:** Install optional `fuse-overlayfs` for automatic fallback when running `whatif` inside network or FUSE mounts.
+- **Not sure about your machine?** Run `mement0 doctor` right after installing for a live `PASS` / `WARN` / `FAIL` check with exact fix hints.
+
+---
+
 ## Quick Start
 
 ### 1. Build, Install & Verify
 
-Requires **Linux** (kernel 5.11+ recommended for native unprivileged overlayfs) and the [Rust toolchain](https://rustup.rs/).
+Make sure you have the [Rust toolchain](https://rustup.rs/) installed on a supported Linux system:
 
 ```bash
 git clone https://github.com/DevMohanbagri/mement0.git
