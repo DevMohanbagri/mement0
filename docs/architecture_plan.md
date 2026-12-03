@@ -57,6 +57,7 @@ mement0/
 ├── README.md                               # Quick start, usage, Ubuntu AppArmor setup
 ├── docs/
 │   ├── architecture_plan.md                # This living architecture & invariant reference
+│   ├── releasing.md                        # GitHub Releases, crates.io, and AUR release checklist
 │   └── walkthrough.md                      # Build, hardening, and test verification record
 ├── crates/
 │   ├── mement0-core/src/
@@ -88,16 +89,21 @@ mement0/
 │   ├── mement0-tui/src/
 │   │   └── lib.rs           (1059 lines)   # ratatui timeline, live FTS5 search, lazy diffs, modal undo/redo, safe clipboard
 │   └── mement0-cli/
-│       ├── src/main.rs       (938 lines)   # Multicall CLI, trampolines, terminal sanitization, RAII ScratchGuard
-│       └── tests/integration.rs (472 lines)# 8 live Linux kernel + security regression end-to-end tests
-├── shell/
-│   ├── mement0.zsh            (101 lines)   # Zsh PTY attach, nonced OSC 7770/133, safe ZLE auto-undo
-│   ├── mement0.bash           (105 lines)   # Bash PTY attach, prefix+suffix PROMPT_COMMAND preserving $?
-│   └── mement0.fish            (66 lines)   # Fish PTY attach, nonced OSC 7770/133, base64 fallback
+│       ├── shell/
+│       │   ├── mement0.zsh    (101 lines)   # Zsh PTY attach, nonced OSC 7770/133, safe ZLE auto-undo
+│       │   ├── mement0.bash   (117 lines)   # Bash PTY attach, prefix+suffix PROMPT_COMMAND preserving $?
+│       │   └── mement0.fish    (66 lines)   # Fish PTY attach, nonced OSC 7770/133, base64 fallback
+│       ├── src/main.rs        (942 lines)   # Multicall CLI, trampolines, terminal sanitization, RAII ScratchGuard
+│       └── tests/integration.rs (504 lines) # 8 live Linux kernel + security regression end-to-end tests
+├── .github/workflows/
+│   ├── ci.yml                               # x86_64 + aarch64 rustfmt, clippy, kernel tests, release check
+│   └── release.yml                          # Tag-triggered static musl releases + optional crates.io publish
 └── packaging/
     ├── apparmor/mement0        (15 lines)   # Ubuntu 24.04+ userns profile (root-owned paths only)
-    ├── aur/PKGBUILD           (34 lines)   # Arch Linux package build script
-    └── nix/flake.nix          (28 lines)   # Nix package definition
+    ├── aur/
+    │   ├── PKGBUILD                         # Arch Linux source build AUR package (`mement0`)
+    │   └── mement0-bin/PKGBUILD             # Arch Linux prebuilt static binary AUR package (`mement0-bin`)
+    └── nix/flake.nix          (31 lines)    # Nix package definition
 ```
 
 ### Core Crate Dependencies
@@ -164,7 +170,7 @@ cargo build --release -p mement0
 ```
 
 ### Optional Future Polish / Add-Ons (Deferred P2/Packaging)
-- **Packaging polish:** Add `source=()`, `sha256sums=()`, `prepare()` (`cargo fetch --locked`), and `LICENSE` install to `packaging/aur/PKGBUILD`; move `flake.nix` to repo root with committed `flake.lock` and shell script installation.
+- **Nix flake polish:** Move `flake.nix` to repo root with committed `flake.lock` for direct `nix run github:DevMohanbagri/mement0` support.
 - **Transaction recovery CLI:** Add `mement0 undo --recover <tx_id>` to inspect/resume or clear transactions left in `applying`/`rolling_back` after a power loss or `SIGKILL`.
 - **Linux kernel extensions:** Optional `CLONE_NEWPID` fork inside `whatif` trampoline + Landlock ABI v6 (`LANDLOCK_SCOPE_SIGNAL` / `SCOPE_ABSTRACT_UNIX_SOCKET`), and `openat2(RESOLVE_BENEATH)` dirfd traversal in `apply.rs` and `rollback.rs`.
 - **Binary path preservation:** Store non-UTF-8 Unix paths and symlink targets losslessly (e.g., base64/raw bytes) end-to-end across SQLite and `TxOp`.

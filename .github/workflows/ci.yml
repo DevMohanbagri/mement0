@@ -10,8 +10,16 @@ env:
 
 jobs:
   check-and-test:
-    name: Linux Build, Lint & Kernel Tests
-    runs-on: ubuntu-latest
+    name: Linux Build, Lint & Kernel Tests (${{ matrix.arch }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            os: ubuntu-latest
+          - arch: aarch64
+            os: ubuntu-24.04-arm
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -3,6 +3,13 @@ name = "mement0-pty"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Zero-latency PTY proxy, OSC 133/7770 parser, and vte output normalizer for Mement0"
 
 [dependencies]
 anyhow.workspace = true

@@ -20,9 +20,9 @@ use std::ffi::OsString;
 use std::io::{self, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 
-const ZSH_INIT: &str = include_str!("../../../shell/mement0.zsh");
-const BASH_INIT: &str = include_str!("../../../shell/mement0.bash");
-const FISH_INIT: &str = include_str!("../../../shell/mement0.fish");
+const ZSH_INIT: &str = include_str!("../shell/mement0.zsh");
+const BASH_INIT: &str = include_str!("../shell/mement0.bash");
+const FISH_INIT: &str = include_str!("../shell/mement0.fish");
 
 fn stdout_color_enabled() -> bool {
     io::stdout().is_terminal() && std::env::var_os("NO_COLOR").is_none()

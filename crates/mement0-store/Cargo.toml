@@ -3,6 +3,13 @@ name = "mement0-store"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+authors.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "BLAKE3/Zstd/FICLONE content-addressed store, SQLite WAL + FTS5 trigram index, and GC for Mement0"
 
 [dependencies]
 anyhow.workspace = true

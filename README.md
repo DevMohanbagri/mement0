@@ -190,21 +190,46 @@ Because Mement0 uses native Linux kernel features directly (instead of slow virt
 
 ## Quick Start
 
-### 1. Build, Install & Verify
+### 1. Install & Verify
 
-Make sure you have the [Rust toolchain](https://rustup.rs/) installed on a supported Linux system:
+#### Option A — Prebuilt Linux Binary (no Rust required)
+
+Download the static Linux binary for your architecture (`x86_64` or `aarch64`) from [GitHub Releases](https://github.com/DevMohanbagri/mement0/releases/latest):
 
 ```bash
-git clone https://github.com/DevMohanbagri/mement0.git
-cd mement0
-cargo install --path crates/mement0-cli
+VERSION="v0.1.0"
+ARCH="$(uname -m)" # x86_64 or aarch64
+curl -LO "https://github.com/DevMohanbagri/mement0/releases/download/${VERSION}/mement0-${VERSION}-${ARCH}-unknown-linux-musl.tar.gz"
+tar -xzf "mement0-${VERSION}-${ARCH}-unknown-linux-musl.tar.gz"
+install -Dm755 "mement0-${VERSION}-${ARCH}-unknown-linux-musl/mement0" "$HOME/.local/bin/mement0"
 mement0 doctor
 ```
 
-*(Optional: create standalone multicall symlinks so `whatif`, `undo`, `redo`, and `recall` also work outside shell hooks and in scripts:)*
+#### Option B — Cargo (crates.io or from source)
+
+If you have the [Rust toolchain](https://rustup.rs/) installed:
+
 ```bash
+# From crates.io (once published)
+cargo install mement0
+
+# Or build directly from source
+git clone https://github.com/DevMohanbagri/mement0.git
+cd mement0
+cargo install --path crates/mement0-cli
+
+mement0 doctor
+```
+
+#### Option C — Arch Linux (AUR PKGBUILDs)
+
+Ready-to-use Arch Linux `PKGBUILD`s are included for both source builds ([packaging/aur/PKGBUILD](./packaging/aur/PKGBUILD)) and prebuilt static binaries ([packaging/aur/mement0-bin/PKGBUILD](./packaging/aur/mement0-bin/PKGBUILD)). Once published to the AUR, install with your favorite helper (e.g. `yay -S mement0-bin` or `yay -S mement0`).
+
+*(Optional: if installing into `~/.local/bin` or `~/.cargo/bin`, create standalone multicall symlinks so `whatif`, `undo`, `redo`, and `recall` also work outside shell hooks and in scripts:)*
+```bash
+BIN_DIR="$(dirname "$(command -v mement0)")"
 for link in whatif undo redo recall; do
-  ln -sf "$HOME/.cargo/bin/mement0" "$HOME/.cargo/bin/$link"
+  ln -sf "$BIN_DIR/mement0" "$BIN_DIR/$link"
 done
 ```
 
@@ -293,6 +318,7 @@ For developers, systems engineers, and contributors who want to know how Mement0
 
 - [docs/architecture_plan.md](./docs/architecture_plan.md) — Complete system architecture, locked-in design decisions, crate/file map, SQLite/CAS schema, and security invariants.
 - [docs/walkthrough.md](./docs/walkthrough.md) — Implementation summary, 5-slice security audit hardening changelog, and live Linux verification results (56/56 tests).
+- [docs/releasing.md](./docs/releasing.md) — Release checklist for GitHub Releases (`x86_64`/`aarch64` static binaries), crates.io, and Arch AUR (`mement0` & `mement0-bin`).
 
 ## Contributing & Security
 

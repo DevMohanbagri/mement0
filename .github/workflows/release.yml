@@ -1,0 +1,153 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            cc_env: CC_x86_64_unknown_linux_musl
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-musl
+            cc_env: CC_aarch64_unknown_linux_musl
+            os: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify tag matches workspace version
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          pkg_ver="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)"/\1/p' Cargo.toml | head -n1)"
+          if [ "v${pkg_ver}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match Cargo.toml workspace version v${pkg_ver}" >&2
+            exit 1
+          fi
+
+      - name: Install Rust toolchain & musl target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+
+      - name: Install musl toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools
+
+      - name: Build static release binary
+        env:
+          RUSTFLAGS: "-C target-feature=+crt-static"
+        run: |
+          export "${{ matrix.cc_env }}=musl-gcc"
+          cargo build --release --locked --target "${{ matrix.target }}" -p mement0
+
+      - name: Smoke-test static binary
+        run: |
+          bin="target/${{ matrix.target }}/release/mement0"
+          file "$bin"
+          "$bin" --version
+
+      - name: Package release archive
+        shell: bash
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          if [[ "${GITHUB_REF}" != refs/tags/* ]]; then
+            pkg_ver="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\([^"]*\)"/\1/p' Cargo.toml | head -n1)"
+            tag="v${pkg_ver}-dev"
+          fi
+          stage="mement0-${tag}-${{ matrix.target }}"
+          mkdir -p "dist/${stage}/shell" "dist/${stage}/apparmor"
+          install -Dm755 "target/${{ matrix.target }}/release/mement0" "dist/${stage}/mement0"
+          install -Dm644 crates/mement0-cli/shell/mement0.zsh "dist/${stage}/shell/mement0.zsh"
+          install -Dm644 crates/mement0-cli/shell/mement0.bash "dist/${stage}/shell/mement0.bash"
+          install -Dm644 crates/mement0-cli/shell/mement0.fish "dist/${stage}/shell/mement0.fish"
+          install -Dm644 packaging/apparmor/mement0 "dist/${stage}/apparmor/mement0"
+          install -Dm644 README.md "dist/${stage}/README.md"
+          install -Dm644 LICENSE "dist/${stage}/LICENSE"
+          tar -C dist -czf "dist/${stage}.tar.gz" "${stage}"
+          rm -rf "dist/${stage}"
+
+      - name: Upload archive artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all release archives
+        uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: dist
+
+      - name: Generate SHA256 checksums
+        working-directory: dist
+        run: |
+          sha256sum mement0-*.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/mement0-*.tar.gz dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" \
+              dist/mement0-*.tar.gz \
+              dist/SHA256SUMS.txt \
+              --title "Mement0 ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
+
+  publish-crates:
+    name: Publish to crates.io (optional)
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Publish workspace crates to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "Skipping crates.io publish (add CARGO_REGISTRY_TOKEN repository secret to enable automatic publishing)."
+            exit 0
+          fi
+          cargo publish --workspace --locked

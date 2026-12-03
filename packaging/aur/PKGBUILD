@@ -1,4 +1,4 @@
-# Maintainer: Mement0 Contributors
+# Maintainer: DevMohanbagri <https://github.com/DevMohanbagri>
 pkgname=mement0
 pkgver=0.1.0
 pkgrel=1
@@ -6,6 +6,7 @@ pkgdesc="Minority Report, Undo, Redo, Déjà Vu? — Linux terminal safety layer
 arch=('x86_64' 'aarch64')
 url="https://github.com/DevMohanbagri/mement0"
 license=('AGPL-3.0-only')
+options=('!lto')
 depends=('gcc-libs')
 makedepends=('cargo')
 optdepends=(
@@ -13,23 +14,40 @@ optdepends=(
   'wl-clipboard: Wayland clipboard copy in recall TUI'
   'xclip: X11 clipboard copy in recall TUI'
 )
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Run `updpkgsums` after publishing GitHub tag v$pkgver before pushing to AUR
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
 
 build() {
-  cd "$startdir/../.."
+  cd "$pkgname-$pkgver"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release -p mement0
 }
 
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo test --frozen --workspace --lib
+}
+
 package() {
-  cd "$startdir/../.."
+  cd "$pkgname-$pkgver"
   install -Dm755 target/release/mement0 "$pkgdir/usr/bin/mement0"
   # Multicall convenience symlinks
   for link in whatif undo redo recall; do
     ln -s /usr/bin/mement0 "$pkgdir/usr/bin/$link"
   done
-  install -Dm644 shell/mement0.zsh "$pkgdir/usr/share/mement0/mement0.zsh"
-  install -Dm644 shell/mement0.bash "$pkgdir/usr/share/mement0/mement0.bash"
-  install -Dm644 shell/mement0.fish "$pkgdir/usr/share/mement0/mement0.fish"
+  install -Dm644 crates/mement0-cli/shell/mement0.zsh "$pkgdir/usr/share/mement0/mement0.zsh"
+  install -Dm644 crates/mement0-cli/shell/mement0.bash "$pkgdir/usr/share/mement0/mement0.bash"
+  install -Dm644 crates/mement0-cli/shell/mement0.fish "$pkgdir/usr/share/mement0/mement0.fish"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }

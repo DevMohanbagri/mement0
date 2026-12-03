@@ -46,10 +46,15 @@ uuid = { version = "1", features = ["v7", "v4"] }
 vte = "0.15"
 zstd = "0.13"
 
-mement0-core = { path = "crates/mement0-core" }
-mement0-store = { path = "crates/mement0-store" }
-mement0-sandbox = { path = "crates/mement0-sandbox" }
-mement0-trace = { path = "crates/mement0-trace" }
-mement0-pty = { path = "crates/mement0-pty" }
-mement0-daemon = { path = "crates/mement0-daemon" }
-mement0-tui = { path = "crates/mement0-tui" }
+mement0-core = { version = "0.1.0", path = "crates/mement0-core" }
+mement0-store = { version = "0.1.0", path = "crates/mement0-store" }
+mement0-sandbox = { version = "0.1.0", path = "crates/mement0-sandbox" }
+mement0-trace = { version = "0.1.0", path = "crates/mement0-trace" }
+mement0-pty = { version = "0.1.0", path = "crates/mement0-pty" }
+mement0-daemon = { version = "0.1.0", path = "crates/mement0-daemon" }
+mement0-tui = { version = "0.1.0", path = "crates/mement0-tui" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

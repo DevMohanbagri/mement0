@@ -21,6 +21,9 @@
             for link in whatif undo redo recall; do
               ln -s $out/bin/mement0 $out/bin/$link
             done
+            install -Dm644 crates/mement0-cli/shell/mement0.zsh $out/share/mement0/mement0.zsh
+            install -Dm644 crates/mement0-cli/shell/mement0.bash $out/share/mement0/mement0.bash
+            install -Dm644 crates/mement0-cli/shell/mement0.fish $out/share/mement0/mement0.fish
           '';
         };
       });
